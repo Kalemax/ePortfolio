@@ -428,6 +428,31 @@ body[data-tab="intro"] .footer { display: flex; }
 .pp-sections { margin-top: 1rem; }
 .video { position: relative; aspect-ratio: 16 / 9; background: #000; border-radius: var(--radius); overflow: hidden; }
 .video iframe { position: absolute; inset: 0; width: 100%; height: 100%; border: 0; }
+/* Vertical (phone) video: narrow column, with more text beside it */
+.pp-grid.vertical { grid-template-columns: auto minmax(0, 1fr); }
+.video-tall {
+  display: block;
+  height: clamp(440px, 70vh, 600px);
+  aspect-ratio: 9 / 16;
+  background: #000;
+  border: 1px solid var(--border);
+  border-radius: var(--radius);
+}
+/* Empty spot for a project photo or video until one is added */
+.media-placeholder {
+  width: 100%;
+  height: 100%;
+  display: grid;
+  place-items: center;
+  padding: 1rem;
+  border: 1px dashed var(--border);
+  border-radius: var(--radius);
+  background: var(--surface);
+  color: var(--muted);
+  font-size: 0.9rem;
+  font-style: italic;
+  text-align: center;
+}
 .pp-title {
   font-family: var(--display);
   font-size: clamp(2.4rem, 4vw, 3.2rem);
@@ -535,7 +560,8 @@ body.project-view .content { margin-right: 0; }
 
   .banner { height: 170px; margin-bottom: 2rem; }
   .card-media { height: 320px; padding: 1rem; }
-  .pp-grid { grid-template-columns: 1fr; gap: 2rem; }
+  .pp-grid, .pp-grid.vertical { grid-template-columns: 1fr; gap: 2rem; }
+  .video-tall { height: auto; width: min(100%, 320px); margin: 0 auto; }
   .about-block.side { grid-template-columns: 1fr; gap: 1.5rem; }
   .side-photo { max-width: 320px; margin: 0 auto; }
   .pp-text .pp-summary { font-size: 1.02rem; }

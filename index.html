@@ -242,6 +242,20 @@
               <span class="btn btn-primary">View project</span>
             </div>
           </a>
+
+          <a class="project-card" href="#projects/not-quite-my-tempo">
+            <div class="card-media">
+              <img src="assets/projects/nqmt-bot.webp" alt="Not Quite My Tempo Bot circuit on a breadboard, with its screen showing BPM:100">
+            </div>
+            <div class="card-body">
+              <div class="card-head">
+                <h3>Not Quite My Tempo Bot</h3>
+                <span class="card-date">Nov 2026</span>
+              </div>
+              <p>A robot that tells you if you're rushing or dragging.</p>
+              <span class="btn btn-primary">View project</span>
+            </div>
+          </a>
         </div>
       </section>
 
@@ -290,6 +304,69 @@
           <a class="btn" href="https://github.com/shreeniketb/scamshield-ai" target="_blank" rel="noopener">GitHub</a>
           <a class="btn" href="https://devpost.com/software/scamshield-ai-1wag3o" target="_blank" rel="noopener">Devpost</a>
           <a class="btn" href="https://scamshield-ai-scam-shield8.vercel.app/" target="_blank" rel="noopener">Dashboard</a>
+        </div>
+      </section>
+
+      <!-- ========== PROJECT PAGE: NOT QUITE MY TEMPO BOT ========== -->
+      <!-- Anything still missing is marked [placeholder: ...] -->
+      <section class="panel project-page" data-tab="projects/not-quite-my-tempo" data-parent="projects" data-title="Not Quite My Tempo Bot">
+        <a class="back" href="#projects">&larr; Projects</a>
+
+        <h1 class="pp-title">Not Quite My Tempo Bot</h1>
+
+        <div class="pp-grid vertical">
+          <!-- Left: vertical video -->
+          <div class="pp-media">
+            <video class="video-tall" controls playsinline preload="metadata" poster="assets/projects/nqmt-demo-poster.jpg">
+              <source src="assets/projects/nqmt-demo.mp4" type="video/mp4">
+            </video>
+          </div>
+
+          <!-- Right: summary and project idea -->
+          <div class="pp-text">
+            <p class="pp-summary">The Not Quite My Tempo (NQMT) Bot is a small robot that listens to you play a piano piece and tells you whether you stayed on tempo, in the style of Terence Fletcher from the movie Whiplash. You choose a tempo and how many measures you want to play, and the bot counts you in with a metronome. It then detects your notes with a piezo disc and compares their timing to the sheet music. At the end, the screen tells you if you were on tempo, rushing, dragging, or just "NOT MY TEMPO!"</p>
+
+            <h2>Project idea</h2>
+            <p>I made this for my Discovery Project in ECE 1100. My pitch was a small robot that listens to you play a selected piano piece at a tempo of your choice, then gives you feedback on whether you were in time in the style of Fletcher, the band conductor from Whiplash. <span class="placeholder">[placeholder: why you chose this idea]</span></p>
+            <p>For the project to be complete, I decided that it had to be able to do three things: take data on a piano piece from a computer, listen to someone play that piece, and accurately determine whether they were rushing, dragging, or on tempo. My original plan was to use an Arduino Mega with an SD card module to store the piece, a rotary encoder to scroll through a menu, an OLED screen, a piezo sensor, and a buzzer.</p>
+          </div>
+        </div>
+
+        <div class="pp-text pp-sections">
+          <h2>How I built it</h2>
+          <p>By the end of October, I had finished the sheet music program and the menu. The sheet music program is a Python script that uses the music21 library to read a digital score and find the beat that each note starts on. Everything is stored in beats instead of seconds so that the same piece can be played at any tempo. The script saves this data to a text file, which is uploaded to the internal storage of an ESP32 microcontroller. The menu is displayed on an OLED screen, and uses a navigation button to select a tempo from 50 to 300 BPM and the number of measures to play.</p>
+          <p>In early November, I added the piezo disc. The ESP32 constantly reads the signal from the disc, and whenever the signal passes a certain threshold, it counts as a note and the time is recorded. After each note, the program ignores any new signals for 40 milliseconds so that one note isn't counted multiple times.</p>
+          <p>In mid November, I added the buzzer and the feedback. The buzzer counts off one measure at the selected tempo, then beeps once the recording is over. The program then finds how early or late each note was and takes two averages: one for how far off the notes were in general, and one for whether they were mostly early or mostly late. If the notes were within 10% of a beat on average, it displays "Good!" If not, it displays "Rushing!" or "Dragging!" depending on which way the notes lean, or "NOT MY TEMPO!" if the timing was all over the place.</p>
+          <p><span class="placeholder">[placeholder: testing on a piano, final assembly/enclosure, and the Showcase]</span></p>
+          <ul class="tags">
+            <li>ESP32</li><li>C++</li><li>Arduino IDE</li><li>LittleFS</li><li>Python</li><li>music21</li><li>OLED display</li><li>Piezo disc</li><li>Buzzer</li>
+          </ul>
+
+          <h2>Successes and failures</h2>
+          <p>The largest success of this project was building a program that covers the whole process, from reading a piece of sheet music to giving feedback on how it was played. <span class="placeholder">[placeholder: how accurate it was in your tests, and whether it met all three goals from the pitch]</span></p>
+          <p>One roadblock was getting the piezo disc to detect notes consistently. I had to increase the sensitivity of the input that reads the disc, and set the threshold and time gap so that it would pick up each note only once. <span class="placeholder">[placeholder: what went wrong before this, and how well it works now]</span></p>
+          <p>The design also changed from my original pitch. I switched from an Arduino Mega to an ESP32, and since the ESP32 can store the piece in its internal storage, I no longer needed an SD card module. I also replaced the rotary encoder with a navigation button, and instead of using hardware interrupts to detect notes, the program continuously checks the piezo disc. <span class="placeholder">[placeholder: why you made these changes, and any other roadblocks]</span></p>
+
+          <h2>ECE skills gained</h2>
+          <ul>
+            <li><strong>Circuits:</strong> Wiring a microcontroller to a screen, button, piezo disc, and buzzer on a breadboard.</li>
+            <li><strong>Embedded programming:</strong> Writing an Arduino program in C++ that handles a menu, precise timing, and recording notes.</li>
+            <li><strong>I2C:</strong> Connecting and controlling an OLED screen.</li>
+            <li><strong>Digital input and output:</strong> Reading buttons with pull-up resistors and controlling a buzzer.</li>
+            <li><strong>Analog input:</strong> Reading the voltage from a piezo disc, adjusting the sensitivity, and filtering out repeated signals.</li>
+            <li><strong>File storage:</strong> Moving data from a computer to a microcontroller and reading it line by line.</li>
+            <li><span class="placeholder">[placeholder: any other skills, such as soldering, 3D printing, or debugging with lab equipment]</span></li>
+          </ul>
+
+          <h2>Final thoughts</h2>
+          <p><span class="placeholder">[placeholder: your overall experience completing the project]</span></p>
+          <p><span class="placeholder">[placeholder: whether it made you more interested in your threads (Distributed Systems and Software Design, and Embedded Devices) or changed your interest]</span></p>
+          <p>There are a few things that could be improved if I continue this project. The program matches notes in the order that they are played, so one missed or extra note throws off the comparison for every note after it. It can also only hold one piece at a time, and it gives one overall result rather than showing which measures were rushed or dragged. <span class="placeholder">[placeholder: whether you plan to continue the project]</span></p>
+        </div>
+
+        <!-- Bottom: links -->
+        <div class="pp-links">
+          <a class="btn" href="https://github.com/Kalemax/Not-Quite-My-Tempo-Bot" target="_blank" rel="noopener">GitHub</a>
         </div>
       </section>
 
