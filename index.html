@@ -335,11 +335,39 @@
           <p>I made this for my Discovery Project in ECE 1100. My pitch was a small robot that listens to you play a selected piano piece at a tempo of your choice, then gives you feedback on whether you were in time in the style of Fletcher, the band conductor from Whiplash. <span class="placeholder">[placeholder: why you chose this idea]</span></p>
           <p>For the project to be complete, I decided that it had to be able to do three things: take data on a piano piece from a computer, listen to someone play that piece, and accurately determine whether they were rushing, dragging, or on tempo. My original plan was to use an Arduino Mega with an SD card module to store the piece, a rotary encoder to scroll through a menu, an OLED screen, a piezo sensor, and a buzzer.</p>
 
+          <h2>How I built it</h2>
+          <p><span class="placeholder">[placeholder: how you built it]</span></p>
+
           <h2>How it works</h2>
-          <p>By the end of October, I had finished the sheet music program and the menu. The sheet music program is a Python script that uses the music21 library to read a digital score and find the beat that each note starts on. Everything is stored in beats instead of seconds so that the same piece can be played at any tempo. The script saves this data to a text file, which is uploaded to the internal storage of an ESP32 microcontroller. The menu is displayed on an OLED screen, and uses a navigation button to select a tempo from 50 to 300 BPM and the number of measures to play.</p>
-          <p>In early November, I added the piezo disc. The ESP32 constantly reads the signal from the disc, and whenever the signal passes a certain threshold, it counts as a note and the time is recorded. After each note, the program ignores any new signals for 40 milliseconds so that one note isn't counted multiple times.</p>
-          <p>In mid November, I added the buzzer and the feedback. The buzzer counts off one measure at the selected tempo, then beeps once the recording is over. The program then finds how early or late each note was and takes two averages: one for how far off the notes were in general, and one for whether they were mostly early or mostly late. If the notes were within 10% of a beat on average, it displays "Good!" If not, it displays "Rushing!" or "Dragging!" depending on which way the notes lean, or "NOT MY TEMPO!" if the timing was all over the place.</p>
-          <p><span class="placeholder">[placeholder: testing on a piano, final assembly/enclosure, and the Showcase]</span></p>
+          <div class="step-grid">
+            <div>
+              <h3>Step 1: Get the sheet music data</h3>
+              <p>A Python script uses the music21 library to read a digital copy of the sheet music, then saves the data to a text file called piece.txt. Everything is stored in quarter note beats instead of seconds so that the same piece can be played at any tempo. The file contains:</p>
+              <ul>
+                <li><strong>Beats per measure:</strong> Used for the count off.</li>
+                <li><strong>The starting beat of each measure:</strong> Used to find how many measures are in the piece and when to stop recording.</li>
+                <li><strong>The beat that each note starts on:</strong> Used to check your timing. Rests and grace notes are left out, tied notes count once, and chords count as one note.</li>
+              </ul>
+            </div>
+            <a class="step-photo" href="assets/projects/nqmt-sheet-music-code.png" target="_blank" rel="noopener" title="Open full size">
+              <img src="assets/projects/nqmt-sheet-music-code.png" alt="Python code that uses music21 to read the sheet music file" width="1588" height="322">
+            </a>
+          </div>
+
+          <h3>Step 2: Load the data into the ESP32</h3>
+          <p>The piece.txt file is uploaded to the internal storage of the ESP32 using LittleFS. When the device turns on, the program opens the file and reads it line by line so that the values can be used later. To change the piece, you run the Python script on the new sheet music and upload the new file.</p>
+
+          <h3>Step 3: Choose a tempo and number of measures</h3>
+          <p>The OLED screen displays a menu that is controlled by a navigation button. You press up or down to change the value, and press the center to continue. First, you choose a tempo from 50 to 300 BPM in steps of 10. Then, you choose how many measures you want to play, from 1 up to the length of the piece.</p>
+
+          <h3>Step 4: Tap out the rhythm</h3>
+          <p>The buzzer counts off one measure at the tempo you chose. Once the screen says "Recording", you tap out the rhythm of the sheet music on the piezo disc for however many measures you selected, and a longer beep plays when the recording is over. The device then compares the time of each tap to when each note should have been played, and displays one of four messages:</p>
+          <ul>
+            <li><strong>Good!</strong> Your taps were off by 10% of a beat or less on average. This is 60 milliseconds at 100 BPM, but only 30 milliseconds at 200 BPM, so you have to be more precise at faster tempos.</li>
+            <li><strong>Rushing!</strong> Your taps were off by more than 10% of a beat, and they were early by more than 5% of a beat on average (30 milliseconds at 100 BPM).</li>
+            <li><strong>Dragging!</strong> Your taps were off by more than 10% of a beat, and they were late by more than 5% of a beat on average.</li>
+            <li><strong>NOT MY TEMPO!</strong> Your taps were off by more than 10% of a beat, but they weren't mostly early or mostly late. This means that your tempo was all over the place.</li>
+          </ul>
           <ul class="tags">
             <li>ESP32</li><li>C++</li><li>Arduino IDE</li><li>LittleFS</li><li>Python</li><li>music21</li><li>OLED display</li><li>Piezo disc</li><li>Buzzer</li>
           </ul>
