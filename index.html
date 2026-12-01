@@ -252,7 +252,7 @@
                 <h3>Not Quite My Tempo Bot</h3>
                 <span class="card-date">Nov 2026</span>
               </div>
-              <p>A robot that tells you if you're rushing or dragging.</p>
+              <p>A device that tells you if you're rushing or dragging.</p>
               <span class="btn btn-primary">View project</span>
             </div>
           </a>
@@ -331,11 +331,11 @@
         </div>
 
         <div class="pp-text pp-sections">
-          <h2>Project idea</h2>
+          <h2>Initial idea</h2>
           <p>I made this for my Discovery Project in ECE 1100. My pitch was a small robot that listens to you play a selected piano piece at a tempo of your choice, then gives you feedback on whether you were in time in the style of Fletcher, the band conductor from Whiplash. <span class="placeholder">[placeholder: why you chose this idea]</span></p>
           <p>For the project to be complete, I decided that it had to be able to do three things: take data on a piano piece from a computer, listen to someone play that piece, and accurately determine whether they were rushing, dragging, or on tempo. My original plan was to use an Arduino Mega with an SD card module to store the piece, a rotary encoder to scroll through a menu, an OLED screen, a piezo sensor, and a buzzer.</p>
 
-          <h2>How I built it</h2>
+          <h2>How it works</h2>
           <p>By the end of October, I had finished the sheet music program and the menu. The sheet music program is a Python script that uses the music21 library to read a digital score and find the beat that each note starts on. Everything is stored in beats instead of seconds so that the same piece can be played at any tempo. The script saves this data to a text file, which is uploaded to the internal storage of an ESP32 microcontroller. The menu is displayed on an OLED screen, and uses a navigation button to select a tempo from 50 to 300 BPM and the number of measures to play.</p>
           <p>In early November, I added the piezo disc. The ESP32 constantly reads the signal from the disc, and whenever the signal passes a certain threshold, it counts as a note and the time is recorded. After each note, the program ignores any new signals for 40 milliseconds so that one note isn't counted multiple times.</p>
           <p>In mid November, I added the buzzer and the feedback. The buzzer counts off one measure at the selected tempo, then beeps once the recording is over. The program then finds how early or late each note was and takes two averages: one for how far off the notes were in general, and one for whether they were mostly early or mostly late. If the notes were within 10% of a beat on average, it displays "Good!" If not, it displays "Rushing!" or "Dragging!" depending on which way the notes lean, or "NOT MY TEMPO!" if the timing was all over the place.</p>
