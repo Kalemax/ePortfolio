@@ -332,22 +332,28 @@
 
         <div class="pp-text pp-sections">
           <h2>Initial idea</h2>
-          <p>I made this for my Discovery Project in ECE 1100. My pitch was a small robot that listens to you play a selected piano piece at a tempo of your choice, then gives you feedback on whether you were in time in the style of Fletcher, the band conductor from Whiplash. <span class="placeholder">[placeholder: why you chose this idea]</span></p>
-          <p>For the project to be complete, I decided that it had to be able to do three things: take data on a piano piece from a computer, listen to someone play that piece, and accurately determine whether they were rushing, dragging, or on tempo. My original plan was to use an Arduino Mega with an SD card module to store the piece, a rotary encoder to scroll through a menu, an OLED screen, a piezo sensor, and a buzzer.</p>
+          <p>Originally, I wanted to build something that could help me with my rhythm while playing piano. When practicing without a metronome, I sometimes find it difficult to tell whether I am consistently playing in time or not, which is exactly what I aimed to solve with NQMT Bot. Unfortunately, the final product did not end up solving this problem, but it still works as a cool device to help you test your rhythm.</p>
 
           <h2>How I built it</h2>
-          <p><span class="placeholder">[placeholder: how you built it]</span></p>
+          <p>I started with the sheet music program and the menu. By the end of October, the Python script could turn a digital score into a text file, and the ESP32 could load that file from its internal storage and display a menu on the OLED screen for choosing a tempo and number of measures. Everything was wired together on a breadboard.</p>
+          <p>In early November, I added the piezo disc. The ESP32 constantly reads the voltage from the disc, and whenever it passes a certain threshold, the time is recorded as a tap. After each tap, the program ignores any new signals for 40 milliseconds so that one tap isn't counted multiple times. At this point, there was no sound for the count off, so the program simply waited one measure before it started recording, and the timing of each tap was only printed to my computer.</p>
+          <p>In mid November, I added the buzzer for the count off and the beep at the end of the recording. I then wrote the code that turns the timing of the taps into one of the four messages, and made the piezo disc more sensitive so that it would pick up lighter taps.</p>
+          <p>Right before my presentation, I noticed that the count off was slightly too slow. After each 30 millisecond click, the program was waiting a full beat instead of subtracting the length of the click, so I fixed it to match the selected tempo. <span class="placeholder">[placeholder: testing it on a piano]</span></p>
+          <ul class="tags">
+            <li>ESP32</li><li>C++</li><li>Arduino IDE</li><li>LittleFS</li><li>Python</li><li>music21</li><li>OLED display</li><li>Piezo disc</li><li>Buzzer</li>
+          </ul>
 
           <h2>How it works</h2>
           <div class="step-grid">
             <div>
-              <h3>Step 1: Get the sheet music data</h3>
-              <p>A Python script uses the music21 library to read a digital copy of the sheet music, then saves the data to a text file called piece.txt. Everything is stored in quarter note beats instead of seconds so that the same piece can be played at any tempo. The file contains:</p>
+              <h3>Step 1: Get data from the sheet music</h3>
+              <p>Once you have selected a piece, a Python script can read a digital copy of the sheet music to extract the data to a new file called piece.txt. That file is what will be sent to the ESP32 so that NQMT Bot knows what piece to compare your tapping to. The piece contains:</p>
               <ul>
-                <li><strong>Beats per measure:</strong> Used for the count off.</li>
-                <li><strong>The starting beat of each measure:</strong> Used to find how many measures are in the piece and when to stop recording.</li>
-                <li><strong>The beat that each note starts on:</strong> Used to check your timing. Rests and grace notes are left out, tied notes count once, and chords count as one note.</li>
+                <li>Beats per measure</li>
+                <li>The starting beat of each measure</li>
+                <li>The beat that each note starts on</li>
               </ul>
+              <p class="footnote">*Each "beat" has the value of a quarter note regardless of the time signature</p>
             </div>
             <div class="step-photos">
               <a class="step-photo" href="assets/projects/nqmt-sheet-music-code.png" target="_blank" rel="noopener" title="Open full size">
@@ -359,22 +365,40 @@
             </div>
           </div>
 
-          <h3>Step 2: Load the data into the ESP32</h3>
-          <p>The piece.txt file is uploaded to the internal storage of the ESP32 using LittleFS. When the device turns on, the program opens the file and reads it line by line so that the values can be used later. To change the piece, you run the Python script on the new sheet music and upload the new file.</p>
+          <div class="step-grid">
+            <div>
+              <h3>Step 2: Load the data into the ESP32</h3>
+              <p>The piece.txt file is uploaded to the internal storage of the ESP32 via LittleFS. The program will read the file line by line once the device is turned on.</p>
+            </div>
+            <div class="step-photos">
+              <a class="step-photo" href="assets/projects/nqmt-loadpiece-code.webp" target="_blank" rel="noopener" title="Open full size">
+                <img src="assets/projects/nqmt-loadpiece-code.webp" alt="Arduino code that opens piece.txt with LittleFS and reads it line by line" width="2000" height="884" loading="lazy">
+              </a>
+            </div>
+          </div>
 
-          <h3>Step 3: Choose a tempo and number of measures</h3>
-          <p>The OLED screen displays a menu that is controlled by a navigation button. You press up or down to change the value, and press the center to continue. First, you choose a tempo from 50 to 300 BPM in steps of 10. Then, you choose how many measures you want to play, from 1 up to the length of the piece.</p>
+          <div class="step-grid">
+            <div>
+              <h3>Step 3: Choose a tempo and number of measures</h3>
+              <p>The OLED screen displays a menu that is controlled by a navigation button. First, you will choose a tempo ranging from 50-300 BPM. Pushing the button up or down will increase/decrease the tempo in increments of 10. Press the center of the button to continue, and once again push the button up or down to select how many measures of the piece you want to play.</p>
+            </div>
+            <div class="step-photos pair">
+              <a class="step-photo" href="assets/projects/nqmt-menu-bpm.webp" target="_blank" rel="noopener" title="Open full size">
+                <img src="assets/projects/nqmt-menu-bpm.webp" alt="OLED screen showing BPM: 120" width="1200" height="900" loading="lazy">
+              </a>
+              <a class="step-photo" href="assets/projects/nqmt-menu-measures.webp" target="_blank" rel="noopener" title="Open full size">
+                <img src="assets/projects/nqmt-menu-measures.webp" alt="OLED screen showing Number of measures: 4" width="1200" height="900" loading="lazy">
+              </a>
+            </div>
+          </div>
 
-          <h3>Step 4: Tap out the rhythm</h3>
-          <p>The buzzer counts off one measure at the tempo you chose. Once the screen says "Recording", you tap out the rhythm of the sheet music on the piezo disc for however many measures you selected, and a longer beep plays when the recording is over. The device then compares the time of each tap to when each note should have been played, and displays one of four messages:</p>
+          <h3>Step 4: Start recording and tap out the rhythm</h3>
+          <p>Once you have selected a tempo and number of measures, press the center of the button again. The buzzer will give you a count off and then you can start tapping. After the selected number of measures has passed, recording will stop and the buzzer will beep again. One of four messages will be displayed based on how well you did:</p>
           <ul>
-            <li><strong>Good!</strong> Your taps were off by 10% of a beat or less on average. This is 60 milliseconds at 100 BPM, but only 30 milliseconds at 200 BPM, so you have to be more precise at faster tempos.</li>
-            <li><strong>Rushing!</strong> Your taps were off by more than 10% of a beat, and they were early by more than 5% of a beat on average (30 milliseconds at 100 BPM).</li>
-            <li><strong>Dragging!</strong> Your taps were off by more than 10% of a beat, and they were late by more than 5% of a beat on average.</li>
-            <li><strong>NOT MY TEMPO!</strong> Your taps were off by more than 10% of a beat, but they weren't mostly early or mostly late. This means that your tempo was all over the place.</li>
-          </ul>
-          <ul class="tags">
-            <li>ESP32</li><li>C++</li><li>Arduino IDE</li><li>LittleFS</li><li>Python</li><li>music21</li><li>OLED display</li><li>Piezo disc</li><li>Buzzer</li>
+            <li><strong>Good!</strong> Your taps were off by 10% of a beat or less on average.</li>
+            <li><strong>Rushing!</strong> Your taps were off by more than 10% of a beat and were too early on average.</li>
+            <li><strong>Dragging!</strong> Your taps were off by more than 10% of a beat and were too late on average.</li>
+            <li><strong>NOT MY TEMPO!</strong> Your taps were off by more than 10% of a beat, but they were all over the place rather than being mostly early or mostly late.</li>
           </ul>
 
           <h2>Successes and failures</h2>

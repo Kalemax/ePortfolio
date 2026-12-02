@@ -468,6 +468,9 @@ body[data-tab="intro"] .footer { display: flex; }
   align-items: center;
 }
 .step-photos { display: grid; gap: 1.75rem; }
+.step-photos.pair { grid-template-columns: 1fr 1fr; gap: 1rem; }
+.step-grid + .step-grid, .step-grid + h3 { margin-top: 2.5rem; }
+.pp-text .footnote { font-size: 0.88rem; color: var(--muted); margin-top: -0.25rem; }
 .step-photo img {
   display: block;
   width: 100%;
