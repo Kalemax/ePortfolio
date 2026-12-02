@@ -358,12 +358,9 @@
             <div>
               <p>Once that was working, I got started on the electronics and set up the ESP32, OLED monitor, and 5-way navigator with a simple Arduino IDE program. At this point the user could pick a tempo and number of measures, but those values didn't mean anything yet.</p>
             </div>
-            <div class="step-photos pair">
-              <a class="step-photo" href="assets/projects/nqmt-menu-bpm.webp" target="_blank" rel="noopener" title="Open full size">
-                <img src="assets/projects/nqmt-menu-bpm.webp" alt="OLED screen showing BPM: 120" width="1200" height="900" loading="lazy">
-              </a>
-              <a class="step-photo" href="assets/projects/nqmt-menu-measures.webp" target="_blank" rel="noopener" title="Open full size">
-                <img src="assets/projects/nqmt-menu-measures.webp" alt="OLED screen showing Number of measures: 4" width="1200" height="900" loading="lazy">
+            <div class="step-photos">
+              <a class="step-photo" href="assets/projects/nqmt-oled-esp32.webp" target="_blank" rel="noopener" title="Open full size">
+                <img src="assets/projects/nqmt-oled-esp32.webp" alt="OLED screen showing BPM: 100, wired to the ESP32 on a breadboard" width="1500" height="700" loading="lazy">
               </a>
             </div>
           </div>
@@ -390,13 +387,13 @@
           <h2>How to use it</h2>
           <div class="steps">
             <h3>Step 1: Get data from the sheet music</h3>
-            <p>Once you have selected a piece, the Python script reads a digital copy of the sheet music and extracts the data to a file called piece.txt. That file is what will be sent to the ESP32 so that NQMT Bot knows what piece to compare your tapping to.</p>
+            <p>First, select a piece and upload a digital copy of the sheet music to the Python script in order to create the piece.txt file.</p>
             <h3>Step 2: Load the data into the ESP32</h3>
             <p>Upload the piece.txt file to the internal storage of the ESP32 via LittleFS.</p>
             <h3>Step 3: Choose a tempo and number of measures</h3>
             <p>The OLED screen displays a menu that is controlled by a 5-way switch. First, you will choose a tempo ranging from 50-300 BPM. Pushing the switch up or down will increase/decrease the tempo in increments of 10. Press the center of the switch to continue, and then once again push the switch up or down to select how many measures of the piece you want to play.</p>
             <h3>Step 4: Start recording and tap out the rhythm</h3>
-            <p>Once you have selected a tempo and number of measures, press the center of the switch again. The buzzer will give you a count off and then you can start tapping next to the piezo disc. After the selected number of measures has passed, recording will stop and one of the four feedback messages will be displayed based on how well you did.</p>
+            <p>Once you have selected a tempo and number of measures, press the center of the switch again. The buzzer will give you a count off and then you can start tapping next to the piezo disc. After the selected number of measures has passed, recording will stop and the screen will display a feedback message.</p>
           </div>
           <ul class="tags">
             <li>ESP32</li><li>C++</li><li>Arduino IDE</li><li>LittleFS</li><li>Python</li><li>music21</li><li>OLED display</li><li>Piezo disc</li><li>Buzzer</li>
