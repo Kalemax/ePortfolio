@@ -364,9 +364,9 @@
               </a>
             </div>
           </div>
-          <p>Next, I hooked up the piezo disc with a 1M&Omega; resistor connecting the signal to ground, that way it was sensitive enough to detect taps on a desk. Whenever the voltage picked up by the piezo disc went above 100, that would count as one "hit".</p>
-          <div class="step-grid">
+          <div class="step-grid space-after">
             <div>
+              <p>Next, I hooked up the piezo disc with a 1M&Omega; resistor connecting the signal to ground, that way it was sensitive enough to detect taps on a desk. Whenever the voltage picked up by the piezo disc went above 100, that would count as one "hit".</p>
               <p>I then went back to the software side of things, and figured out how to upload the sheet music data to the storage of the ESP32 using a system called LittleFS. The program is then able to read piece.txt line by line, which allows the ESP32 to have access to all of the relevant data from the sheet music.</p>
             </div>
             <div class="step-photos">
@@ -400,9 +400,7 @@
           </ul>
 
           <h2>Successes and failures</h2>
-          <p>The largest success of this project was building a program that covers the whole process, from reading a piece of sheet music to giving feedback on how it was played. <span class="placeholder">[placeholder: how accurate it was in your tests, and whether it met all three goals from the pitch]</span></p>
-          <p>One roadblock was getting the piezo disc to detect notes consistently. I had to increase the sensitivity of the input that reads the disc, and set the threshold and time gap so that it would pick up each note only once. <span class="placeholder">[placeholder: what went wrong before this, and how well it works now]</span></p>
-          <p>The design also changed from my original pitch. I switched from an Arduino Mega to an ESP32, and since the ESP32 can store the piece in its internal storage, I no longer needed an SD card module. I also replaced the rotary encoder with a 5-way switch, and instead of using hardware interrupts to detect notes, the program continuously checks the piezo disc. <span class="placeholder">[placeholder: why you made these changes, and any other roadblocks]</span></p>
+          <p>The largest success of NQMT Bot is that it can successfully read/interpret data from sheet music, and compare that data to input from the user. My goal was to build a project that I myself would find useful, and I could definitely see myself using this to test how good my rhythm is. However, the main thing that could be improved is the fact that it didn't end up working with a piano. I tried several different resistor values and different placements of the piezo disc, but I wasn't able to get the disc to consistently pick up piano notes as hits.</p>
 
           <h2>ECE skills gained</h2>
           <ul>
@@ -412,13 +410,10 @@
             <li><strong>Digital input and output:</strong> Reading a switch with pull-up resistors and controlling a buzzer.</li>
             <li><strong>Analog input:</strong> Reading the voltage from a piezo disc, adjusting the sensitivity, and filtering out repeated signals.</li>
             <li><strong>File storage:</strong> Moving data from a computer to a microcontroller and reading it line by line.</li>
-            <li><span class="placeholder">[placeholder: any other skills, such as soldering, 3D printing, or debugging with lab equipment]</span></li>
           </ul>
 
           <h2>Final thoughts</h2>
-          <p><span class="placeholder">[placeholder: your overall experience completing the project]</span></p>
-          <p><span class="placeholder">[placeholder: whether it made you more interested in your threads (Distributed Systems and Software Design, and Embedded Devices) or changed your interest]</span></p>
-          <p>There are a few things that could be improved if I continue this project. The program matches notes in the order that they are played, so one missed or extra note throws off the comparison for every note after it. It can also only hold one piece at a time, and it gives one overall result rather than showing which measures were rushed or dragged. <span class="placeholder">[placeholder: whether you plan to continue the project]</span></p>
+          <p>Overall, I'm very happy with how NQMT Bot turned out. It didn't end up working exactly as intended, but it was functional enough to where I could still see it being used to help people with their rhythm. If I were to continue this project, the main thing I would change is how hits are detected. The piezo disc works fine with tapping for the most part, but is too inconsistent to detect sound from an instrument. I would likely try to find a way to connect the ESP32 directly to a digital piano, and detect notes that way.</p>
         </div>
 
         <!-- Bottom: links -->

@@ -469,6 +469,7 @@ body[data-tab="intro"] .footer { display: flex; }
   margin: 2rem 0;
 }
 .step-grid > div > :first-child { margin-top: 0; }
+.step-grid.space-after { margin-bottom: 3.5rem; }
 .step-grid > div > :last-child { margin-bottom: 0; }
 .step-photos { display: grid; gap: 1.75rem; }
 .step-photos.pair { grid-template-columns: 1fr 1fr; gap: 1rem; }
