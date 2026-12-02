@@ -470,6 +470,10 @@ body[data-tab="intro"] .footer { display: flex; }
 }
 .step-grid > div > :first-child { margin-top: 0; }
 .step-grid.space-after { margin-bottom: 3.5rem; }
+/* Pictures spread out to match the height of the text */
+.step-grid.fill { align-items: stretch; }
+.step-grid.fill > div:first-child { align-self: center; }
+.step-grid.fill .step-photos { align-content: space-between; }
 .step-grid > div > :last-child { margin-bottom: 0; }
 .step-photos { display: grid; gap: 1.75rem; }
 .step-photos.pair { grid-template-columns: 1fr 1fr; gap: 1rem; }
