@@ -334,17 +334,31 @@
           <h2>Initial idea</h2>
           <p>I wanted to build something that could help me with my rhythm while playing piano. When practicing without a metronome, I sometimes find it difficult to tell whether I am playing in time or not, which is exactly what I aimed to solve with NQMT Bot. Unfortunately, the final product did not end up solving this problem, but it still works as a cool device to help you test your rhythm in general.</p>
 
-          <h2>How it works</h2>
+          <h2>Building process</h2>
+          <p>First, I made the Python script that extracts data from digital sheet music using the music21 library. It generates a file called piece.txt, which contains:</p>
+          <ul>
+            <li>Beats per measure</li>
+            <li>The starting beat of each measure</li>
+            <li>The beat that each note starts on</li>
+          </ul>
+          <p class="footnote">*Each "beat" has the value of a quarter note regardless of the time signature</p>
+          <p>Once that was working, I got started on the electronics and set up the ESP32, OLED monitor, and 5-way navigator with a simple Arduino IDE program. At this point the user could pick a tempo and number of measures, but those values didn't mean anything yet.</p>
+          <p>Next, I hooked up the piezo disc with a 1M&Omega; resistor connecting the signal to ground, that way it was sensitive enough to detect taps on a desk. Whenever the voltage picked up by the piezo disc went above 100, that would count as one "hit".</p>
+          <p>I then went back to the software side of things, and figured out how to upload the sheet music data to the storage of the ESP32 using a system called LittleFS. The program is then able to read piece.txt line by line, which allows the ESP32 to have access to all of the relevant data from the sheet music.</p>
+          <p>Once the piezo disc and the sheet music data were set up, I needed a way to compare the time of each hit to the expected time of each note. First, I had the Arduino IDE program create a list of times when a note is expected based on the values in piece.txt and the selected tempo. I then added a "recording" state to the program, which begins after the tempo and number of measures has been selected. Every time the piezo disc detects a tap while recording, the program stores how long it has been since recording started (in milliseconds) and adds that value to a new list. Afterward, each tap is paired with a note from the piece in order, and the time that the tap was detected is compared to when the corresponding note should've been played at the selected tempo. For example, if the second note was supposed to be played after 1000 milliseconds, then the second tap would be compared to that time. I then added four potential feedback messages based on how well you did:</p>
+          <ul>
+            <li><strong>Good!</strong> Your taps were off by 10% of a beat or less on average.</li>
+            <li><strong>Rushing!</strong> Your taps were off by more than 10% of a beat and were too early on average.</li>
+            <li><strong>Dragging!</strong> Your taps were off by more than 10% of a beat and were too late on average.</li>
+            <li><strong>NOT MY TEMPO!</strong> Your taps were off by more than 10% of a beat, but they were all over the place rather than being mostly early or mostly late.</li>
+          </ul>
+          <p>The last thing I needed to do was to add a buzzer for the count off, that way users wouldn't have to blindly guess how fast their selected tempo is. After selecting the tempo and number of measures, I simply had the buzzer produce short beeps at the selected tempo. The number of beeps matches however many beats per measure there are in the piece. The recording would start after the beeps. I also made the buzzer beep one more time to indicate when recording is finished.</p>
+
+          <h2>How to use it</h2>
           <div class="step-grid">
             <div>
               <h3>Step 1: Get data from the sheet music</h3>
-              <p>Once you have selected a piece, a Python script reads a digital copy of the sheet music and extracts the data to a file called piece.txt. That file is what will be sent to the ESP32 so that NQMT Bot knows what piece to compare your tapping to. The file contains:</p>
-              <ul>
-                <li>Beats per measure</li>
-                <li>The starting beat of each measure</li>
-                <li>The beat that each note starts on</li>
-              </ul>
-              <p class="footnote">*Each "beat" has the value of a quarter note regardless of the time signature</p>
+              <p>Once you have selected a piece, the Python script reads a digital copy of the sheet music and extracts the data to a file called piece.txt. That file is what will be sent to the ESP32 so that NQMT Bot knows what piece to compare your tapping to.</p>
             </div>
             <div class="step-photos">
               <a class="step-photo" href="assets/projects/nqmt-sheet-music-code.png" target="_blank" rel="noopener" title="Open full size">
@@ -359,7 +373,7 @@
           <div class="step-grid">
             <div>
               <h3>Step 2: Load the data into the ESP32</h3>
-              <p>Upload the piece.txt file to the internal storage of the ESP32 via LittleFS. The program will read the file line by line once the device is turned on.</p>
+              <p>Upload the piece.txt file to the internal storage of the ESP32 via LittleFS.</p>
             </div>
             <div class="step-photos">
               <a class="step-photo" href="assets/projects/nqmt-loadpiece-code.webp" target="_blank" rel="noopener" title="Open full size">
@@ -384,13 +398,7 @@
           </div>
 
           <h3>Step 4: Start recording and tap out the rhythm</h3>
-          <p>Once you have selected a tempo and number of measures, press the center of the switch again. The buzzer will give you a count off and then you can start tapping next to the piezo disc. Every time the piezo disc detects a tap, the program stores how long it has been since recording started (in milliseconds) and adds that value to a list. After the selected number of measures has passed, recording will stop and the buzzer will beep again. Each tap is then paired with a note from the piece in order, and the time that the tap was detected is compared to when the corresponding note should've been played at your tempo. For example, if the second note is supposed to be played after 1000 milliseconds, then the second tap is compared to that time. One of four messages will be displayed based on how well you did:</p>
-          <ul>
-            <li><strong>Good!</strong> Your taps were off by 10% of a beat or less on average.</li>
-            <li><strong>Rushing!</strong> Your taps were off by more than 10% of a beat and were too early on average.</li>
-            <li><strong>Dragging!</strong> Your taps were off by more than 10% of a beat and were too late on average.</li>
-            <li><strong>NOT MY TEMPO!</strong> Your taps were off by more than 10% of a beat, but they were all over the place rather than being mostly early or mostly late.</li>
-          </ul>
+          <p>Once you have selected a tempo and number of measures, press the center of the switch again. The buzzer will give you a count off and then you can start tapping next to the piezo disc. After the selected number of measures has passed, recording will stop and one of the four feedback messages will be displayed based on how well you did.</p>
           <ul class="tags">
             <li>ESP32</li><li>C++</li><li>Arduino IDE</li><li>LittleFS</li><li>Python</li><li>music21</li><li>OLED display</li><li>Piezo disc</li><li>Buzzer</li>
           </ul>
