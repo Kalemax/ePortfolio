@@ -332,22 +332,13 @@
 
         <div class="pp-text pp-sections">
           <h2>Initial idea</h2>
-          <p>Originally, I wanted to build something that could help me with my rhythm while playing piano. When practicing without a metronome, I sometimes find it difficult to tell whether I am consistently playing in time or not, which is exactly what I aimed to solve with NQMT Bot. Unfortunately, the final product did not end up solving this problem, but it still works as a cool device to help you test your rhythm.</p>
-
-          <h2>How I built it</h2>
-          <p>I started with the sheet music program and the menu. By the end of October, the Python script could turn a digital score into a text file, and the ESP32 could load that file from its internal storage and display a menu on the OLED screen for choosing a tempo and number of measures. Everything was wired together on a breadboard.</p>
-          <p>In early November, I added the piezo disc. The ESP32 constantly reads the voltage from the disc, and whenever it passes a certain threshold, the time is recorded as a tap. After each tap, the program ignores any new signals for 40 milliseconds so that one tap isn't counted multiple times. At this point, there was no sound for the count off, so the program simply waited one measure before it started recording, and the timing of each tap was only printed to my computer.</p>
-          <p>In mid November, I added the buzzer for the count off and the beep at the end of the recording. I then wrote the code that turns the timing of the taps into one of the four messages, and made the piezo disc more sensitive so that it would pick up lighter taps.</p>
-          <p>Right before my presentation, I noticed that the count off was slightly too slow. After each 30 millisecond click, the program was waiting a full beat instead of subtracting the length of the click, so I fixed it to match the selected tempo. <span class="placeholder">[placeholder: testing it on a piano]</span></p>
-          <ul class="tags">
-            <li>ESP32</li><li>C++</li><li>Arduino IDE</li><li>LittleFS</li><li>Python</li><li>music21</li><li>OLED display</li><li>Piezo disc</li><li>Buzzer</li>
-          </ul>
+          <p>I wanted to build something that could help me with my rhythm while playing piano. When practicing without a metronome, I sometimes find it difficult to tell whether I am playing in time or not, which is exactly what I aimed to solve with NQMT Bot. Unfortunately, the final product did not end up solving this problem, but it still works as a cool device to help you test your rhythm in general.</p>
 
           <h2>How it works</h2>
           <div class="step-grid">
             <div>
               <h3>Step 1: Get data from the sheet music</h3>
-              <p>Once you have selected a piece, a Python script can read a digital copy of the sheet music to extract the data to a new file called piece.txt. That file is what will be sent to the ESP32 so that NQMT Bot knows what piece to compare your tapping to. The piece contains:</p>
+              <p>Once you have selected a piece, a Python script reads a digital copy of the sheet music and extracts the data to a file called piece.txt. That file is what will be sent to the ESP32 so that NQMT Bot knows what piece to compare your tapping to. The file contains:</p>
               <ul>
                 <li>Beats per measure</li>
                 <li>The starting beat of each measure</li>
@@ -368,7 +359,7 @@
           <div class="step-grid">
             <div>
               <h3>Step 2: Load the data into the ESP32</h3>
-              <p>The piece.txt file is uploaded to the internal storage of the ESP32 via LittleFS. The program will read the file line by line once the device is turned on.</p>
+              <p>Upload the piece.txt file to the internal storage of the ESP32 via LittleFS. The program will read the file line by line once the device is turned on.</p>
             </div>
             <div class="step-photos">
               <a class="step-photo" href="assets/projects/nqmt-loadpiece-code.webp" target="_blank" rel="noopener" title="Open full size">
@@ -380,7 +371,7 @@
           <div class="step-grid">
             <div>
               <h3>Step 3: Choose a tempo and number of measures</h3>
-              <p>The OLED screen displays a menu that is controlled by a navigation button. First, you will choose a tempo ranging from 50-300 BPM. Pushing the button up or down will increase/decrease the tempo in increments of 10. Press the center of the button to continue, and once again push the button up or down to select how many measures of the piece you want to play.</p>
+              <p>The OLED screen displays a menu that is controlled by a 5-way switch. First, you will choose a tempo ranging from 50-300 BPM. Pushing the switch up or down will increase/decrease the tempo in increments of 10. Press the center of the switch to continue, and then once again push the switch up or down to select how many measures of the piece you want to play.</p>
             </div>
             <div class="step-photos pair">
               <a class="step-photo" href="assets/projects/nqmt-menu-bpm.webp" target="_blank" rel="noopener" title="Open full size">
@@ -393,25 +384,28 @@
           </div>
 
           <h3>Step 4: Start recording and tap out the rhythm</h3>
-          <p>Once you have selected a tempo and number of measures, press the center of the button again. The buzzer will give you a count off and then you can start tapping. After the selected number of measures has passed, recording will stop and the buzzer will beep again. One of four messages will be displayed based on how well you did:</p>
+          <p>Once you have selected a tempo and number of measures, press the center of the switch again. The buzzer will give you a count off and then you can start tapping next to the piezo disc. Every time the piezo disc detects a tap, it will store how long it has been since recording started (in milliseconds) in a list. After the selected number of measures has passed, recording will stop and the buzzer will beep again. Each tap is then paired with a note from the sheet music in order, and its time is compared to when that note should have been played at your tempo to see how early or late it was. One of four messages will be displayed based on how well you did:</p>
           <ul>
             <li><strong>Good!</strong> Your taps were off by 10% of a beat or less on average.</li>
             <li><strong>Rushing!</strong> Your taps were off by more than 10% of a beat and were too early on average.</li>
             <li><strong>Dragging!</strong> Your taps were off by more than 10% of a beat and were too late on average.</li>
             <li><strong>NOT MY TEMPO!</strong> Your taps were off by more than 10% of a beat, but they were all over the place rather than being mostly early or mostly late.</li>
           </ul>
+          <ul class="tags">
+            <li>ESP32</li><li>C++</li><li>Arduino IDE</li><li>LittleFS</li><li>Python</li><li>music21</li><li>OLED display</li><li>Piezo disc</li><li>Buzzer</li>
+          </ul>
 
           <h2>Successes and failures</h2>
           <p>The largest success of this project was building a program that covers the whole process, from reading a piece of sheet music to giving feedback on how it was played. <span class="placeholder">[placeholder: how accurate it was in your tests, and whether it met all three goals from the pitch]</span></p>
           <p>One roadblock was getting the piezo disc to detect notes consistently. I had to increase the sensitivity of the input that reads the disc, and set the threshold and time gap so that it would pick up each note only once. <span class="placeholder">[placeholder: what went wrong before this, and how well it works now]</span></p>
-          <p>The design also changed from my original pitch. I switched from an Arduino Mega to an ESP32, and since the ESP32 can store the piece in its internal storage, I no longer needed an SD card module. I also replaced the rotary encoder with a navigation button, and instead of using hardware interrupts to detect notes, the program continuously checks the piezo disc. <span class="placeholder">[placeholder: why you made these changes, and any other roadblocks]</span></p>
+          <p>The design also changed from my original pitch. I switched from an Arduino Mega to an ESP32, and since the ESP32 can store the piece in its internal storage, I no longer needed an SD card module. I also replaced the rotary encoder with a 5-way switch, and instead of using hardware interrupts to detect notes, the program continuously checks the piezo disc. <span class="placeholder">[placeholder: why you made these changes, and any other roadblocks]</span></p>
 
           <h2>ECE skills gained</h2>
           <ul>
-            <li><strong>Circuits:</strong> Wiring a microcontroller to a screen, button, piezo disc, and buzzer on a breadboard.</li>
+            <li><strong>Circuits:</strong> Wiring a microcontroller to a screen, switch, piezo disc, and buzzer on a breadboard.</li>
             <li><strong>Embedded programming:</strong> Writing an Arduino program in C++ that handles a menu, precise timing, and recording notes.</li>
             <li><strong>I2C:</strong> Connecting and controlling an OLED screen.</li>
-            <li><strong>Digital input and output:</strong> Reading buttons with pull-up resistors and controlling a buzzer.</li>
+            <li><strong>Digital input and output:</strong> Reading a switch with pull-up resistors and controlling a buzzer.</li>
             <li><strong>Analog input:</strong> Reading the voltage from a piezo disc, adjusting the sensitivity, and filtering out repeated signals.</li>
             <li><strong>File storage:</strong> Moving data from a computer to a microcontroller and reading it line by line.</li>
             <li><span class="placeholder">[placeholder: any other skills, such as soldering, 3D printing, or debugging with lab equipment]</span></li>
