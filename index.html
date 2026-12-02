@@ -326,7 +326,7 @@
 
           <!-- Right: summary -->
           <div class="pp-text">
-            <p class="pp-summary">Not Quite My Tempo (NQMT) Bot is a device that helps you test your rhythm. It listens as you tap out each beat of a piece of music, and will display a message based on how well you did afterward. The name was inspired by Terence Fletcher from the movie Whiplash, however I can assure you that no chairs will be thrown at you by NQMT Bot.</p>
+            <p class="pp-summary">Not Quite My Tempo (NQMT) Bot is a device that helps you test your rhythm. It listens as you tap out each note of a piece of music, and will display a message based on how well you did afterward. The name was inspired by Terence Fletcher from the movie Whiplash, however I can assure you that no chairs will be thrown at you by NQMT Bot.</p>
           </div>
         </div>
 
@@ -356,7 +356,7 @@
           </div>
           <div class="step-grid">
             <div>
-              <p>Once that was working, I got started on the electronics and set up the ESP32, OLED monitor, and 5-way navigator with a simple Arduino IDE program. At this point the user could pick a tempo and number of measures, but those values didn't mean anything yet.</p>
+              <p>Once that was working, I got started on the electronics and set up the ESP32, OLED screen, and 5-way navigator with a simple Arduino IDE program. At this point the user could pick a tempo and number of measures, but those values didn't mean anything yet.</p>
             </div>
             <div class="step-photos">
               <a class="step-photo" href="assets/projects/nqmt-oled-esp32.webp" target="_blank" rel="noopener" title="Open full size">
@@ -366,7 +366,7 @@
           </div>
           <div class="step-grid space-after">
             <div>
-              <p>Next, I hooked up the piezo disc with a 1M&Omega; resistor connecting the signal to ground, that way it was sensitive enough to detect taps on a desk. Whenever the voltage picked up by the piezo disc went above 100, that would count as one "hit".</p>
+              <p>Next, I hooked up the piezo disc with a 1M&Omega; resistor connecting the signal to ground, that way it was sensitive enough to detect taps on a desk. Whenever the reading from the piezo disc goes above 100, that counts as one "hit".</p>
               <p>I then went back to the software side of things, and figured out how to upload the sheet music data to the storage of the ESP32 using a system called LittleFS. The program is then able to read piece.txt line by line, which allows the ESP32 to have access to all of the relevant data from the sheet music.</p>
             </div>
             <div class="step-photos">
@@ -377,7 +377,7 @@
           </div>
           <div class="step-grid fill">
             <div>
-              <p>Once the piezo disc and the sheet music data were set up, I needed a way to compare the time of each hit to the expected time of each note. First, I had the Arduino IDE program create a list of times when a note is expected based on the values in piece.txt and the selected tempo. I then added a "recording" state to the program, which begins after the tempo and number of measures has been selected. Every time the piezo disc detects a tap while recording, the program stores how long it has been since recording started (in milliseconds) and adds that value to a new list. Afterward, each tap is paired with a note from the piece in order, and the time that the tap was detected is compared to when the corresponding note should've been played at the selected tempo. For example, if the second note was supposed to be played after 1000 milliseconds, then the second tap would be compared to that time. I then added four potential feedback messages based on how well you did:</p>
+              <p>Once the piezo disc and the sheet music data were set up, I needed a way to compare the time of each hit to the expected time of each note. First, I had the Arduino IDE program calculate the time each note is expected based on the values in piece.txt and the selected tempo. I then added a "recording" state to the program, which begins after the tempo and number of measures have been selected. Every time the piezo disc detects a tap while recording, the program stores how long it has been since recording started (in milliseconds) and adds that value to a new list. Afterward, each tap is paired with a note from the piece in order, and the time that the tap was detected is compared to when the corresponding note should've been played at the selected tempo. For example, if the second note was supposed to be played after 1000 milliseconds, then the second tap would be compared to that time. I then added four main feedback messages based on how well you did:</p>
               <ul>
                 <li><strong>Good!</strong> Your taps were off by 10% of a beat or less on average.</li>
                 <li><strong>Rushing!</strong> Your taps were off by more than 10% of a beat and were too early on average.</li>
@@ -408,7 +408,7 @@
           <h2>How to use it</h2>
           <div class="steps">
             <h3>Step 1: Get data from the sheet music</h3>
-            <p>First, select a piece and upload a digital copy of the sheet music to the Python script in order to create the piece.txt file.</p>
+            <p>First, select a piece and load a digital copy of the sheet music into the Python script in order to create the piece.txt file.</p>
             <h3>Step 2: Load the data into the ESP32</h3>
             <p>Upload the piece.txt file to the internal storage of the ESP32 via LittleFS.</p>
             <h3>Step 3: Choose a tempo and number of measures</h3>
