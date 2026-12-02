@@ -375,14 +375,32 @@
               </a>
             </div>
           </div>
-          <p>Once the piezo disc and the sheet music data were set up, I needed a way to compare the time of each hit to the expected time of each note. First, I had the Arduino IDE program create a list of times when a note is expected based on the values in piece.txt and the selected tempo. I then added a "recording" state to the program, which begins after the tempo and number of measures has been selected. Every time the piezo disc detects a tap while recording, the program stores how long it has been since recording started (in milliseconds) and adds that value to a new list. Afterward, each tap is paired with a note from the piece in order, and the time that the tap was detected is compared to when the corresponding note should've been played at the selected tempo. For example, if the second note was supposed to be played after 1000 milliseconds, then the second tap would be compared to that time. I then added four potential feedback messages based on how well you did:</p>
-          <ul>
-            <li><strong>Good!</strong> Your taps were off by 10% of a beat or less on average.</li>
-            <li><strong>Rushing!</strong> Your taps were off by more than 10% of a beat and were too early on average.</li>
-            <li><strong>Dragging!</strong> Your taps were off by more than 10% of a beat and were too late on average.</li>
-            <li><strong>NOT MY TEMPO!</strong> Your taps were off by more than 10% of a beat, but they were all over the place rather than being mostly early or mostly late.</li>
-          </ul>
-          <p>The last thing I needed to do was to add a buzzer for the count off, that way users wouldn't have to blindly guess how fast their selected tempo is. After selecting the tempo and number of measures, I simply had the buzzer produce short beeps at the selected tempo. The number of beeps matches however many beats per measure there are in the piece. The recording would start after the beeps. I also made the buzzer beep one more time to indicate when recording is finished.</p>
+          <div class="step-grid">
+            <div>
+              <p>Once the piezo disc and the sheet music data were set up, I needed a way to compare the time of each hit to the expected time of each note. First, I had the Arduino IDE program create a list of times when a note is expected based on the values in piece.txt and the selected tempo. I then added a "recording" state to the program, which begins after the tempo and number of measures has been selected. Every time the piezo disc detects a tap while recording, the program stores how long it has been since recording started (in milliseconds) and adds that value to a new list. Afterward, each tap is paired with a note from the piece in order, and the time that the tap was detected is compared to when the corresponding note should've been played at the selected tempo. For example, if the second note was supposed to be played after 1000 milliseconds, then the second tap would be compared to that time. I then added four potential feedback messages based on how well you did:</p>
+              <ul>
+                <li><strong>Good!</strong> Your taps were off by 10% of a beat or less on average.</li>
+                <li><strong>Rushing!</strong> Your taps were off by more than 10% of a beat and were too early on average.</li>
+                <li><strong>Dragging!</strong> Your taps were off by more than 10% of a beat and were too late on average.</li>
+                <li><strong>NOT MY TEMPO!</strong> Your taps were off by more than 10% of a beat, but they were all over the place rather than being mostly early or mostly late.</li>
+              </ul>
+            </div>
+            <div class="step-photos">
+              <a class="step-photo" href="assets/projects/nqmt-compare-code.webp" target="_blank" rel="noopener" title="Open full size">
+                <img src="assets/projects/nqmt-compare-code.webp" alt="Arduino code that compares each hit to its expected time and picks a feedback message" width="2000" height="1196" loading="lazy">
+              </a>
+            </div>
+          </div>
+          <div class="step-grid">
+            <div>
+              <p>The last thing I needed to do was to add a buzzer for the count off, that way users wouldn't have to blindly guess how fast their selected tempo is. After selecting the tempo and number of measures, I simply had the buzzer produce short beeps at the selected tempo. The number of beeps matches however many beats per measure there are in the piece. The recording would start after the beeps. I also made the buzzer beep one more time to indicate when recording is finished.</p>
+            </div>
+            <div class="step-photos">
+              <a class="step-photo" href="assets/projects/nqmt-countoff-code.webp" target="_blank" rel="noopener" title="Open full size">
+                <img src="assets/projects/nqmt-countoff-code.webp" alt="Arduino code that beeps the buzzer for a count off before recording starts" width="1376" height="390" loading="lazy">
+              </a>
+            </div>
+          </div>
 
           <h2>How to use it</h2>
           <div class="steps">
